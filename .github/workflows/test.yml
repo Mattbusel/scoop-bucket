@@ -26,10 +26,9 @@ jobs:
       - name: Install and run
         shell: pwsh
         run: |
-          scoop bucket add mattbusel "$env:GITHUB_WORKSPACE"
           foreach ($app in $env:APPS.Split(' ', [StringSplitOptions]::RemoveEmptyEntries)) {
             Write-Host "::group::$app"
-            scoop install "mattbusel/$app"
+            scoop install "$env:GITHUB_WORKSPACE\bucket\$app.json"
             if ($LASTEXITCODE) { throw "scoop install $app failed" }
             $exe = (Get-Content "bucket/$app.json" | ConvertFrom-Json).bin | Select-Object -First 1
             $cmd = [IO.Path]::GetFileNameWithoutExtension($exe)
