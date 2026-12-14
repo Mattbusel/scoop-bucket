@@ -1,0 +1,26 @@
+{
+    "version": "0.6.0",
+    "description": "Tensorust command line: tensorust spend-audit, a free AI spend audit of OpenAI, Anthropic, Bedrock, Vertex AI, Azure OpenAI and OpenRouter bills.",
+    "homepage": "https://github.com/Mattbusel/tensorust-py",
+    "license": "MIT",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/Mattbusel/tensorust-py/releases/download/v0.6.0/tensorust-0.6.0-x86_64-pc-windows-msvc.zip",
+            "hash": "e77e6b85ed56e9d86db1320ee80b54e57a704474a83b771736aaa240fee5c08f"
+        }
+    },
+    "bin": "tensorust.exe",
+    "checkver": {
+        "github": "https://github.com/Mattbusel/tensorust-py"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/Mattbusel/tensorust-py/releases/download/v$version/tensorust-$version-x86_64-pc-windows-msvc.zip",
+                "hash": {
+                    "url": "$url.sha256"
+                }
+            }
+        }
+    }
+}

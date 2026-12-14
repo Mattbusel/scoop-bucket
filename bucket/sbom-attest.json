@@ -1,0 +1,27 @@
+{
+    "version": "0.5.2",
+    "description": "Fail CI when a published SBOM disagrees with the build: Cargo.lock, the compiled crate graph or vendored C/C++; build-time CycloneDX/SPDX SBOMs and signed provenance.",
+    "homepage": "https://github.com/Mattbusel/sbom-attest",
+    "license": "MIT|Apache-2.0",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/Mattbusel/sbom-attest/releases/download/v0.5.2/sbom-attest-v0.5.2-x86_64-pc-windows-msvc.zip",
+            "hash": "d7490e9acc52c4da749452f770104d88a85b2310a421de14dd2cfd851416a16f"
+        }
+    },
+    "bin": "sbom-attest.exe",
+    "checkver": {
+        "github": "https://github.com/Mattbusel/sbom-attest"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/Mattbusel/sbom-attest/releases/download/v$version/sbom-attest-v$version-x86_64-pc-windows-msvc.zip",
+                "hash": {
+                    "url": "https://github.com/Mattbusel/sbom-attest/releases/download/v$version/SHA256SUMS.txt",
+                    "regex": "$sha256\\s+$basename"
+                }
+            }
+        }
+    }
+}

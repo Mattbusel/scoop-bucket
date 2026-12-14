@@ -1,0 +1,30 @@
+{
+    "version": "0.8.1",
+    "description": "Put drones from Remote ID captures, MAVLink and MISB KLV on ATAK, WinTAK and TAK Server as Cursor-on-Target (uas2cot and mavlinkm-check).",
+    "homepage": "https://github.com/Mattbusel/uas-cot",
+    "license": "MIT|Apache-2.0",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/Mattbusel/uas-cot/releases/download/v0.8.1/uas2cot-v0.8.1-x86_64-pc-windows-msvc.zip",
+            "hash": "5b7fa96dd736f8e69bdc7f9103e54da9cf0da9b874421c942eca7440da8fe739"
+        }
+    },
+    "bin": [
+        "uas2cot.exe",
+        "mavlinkm-check.exe"
+    ],
+    "checkver": {
+        "github": "https://github.com/Mattbusel/uas-cot"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/Mattbusel/uas-cot/releases/download/v$version/uas2cot-v$version-x86_64-pc-windows-msvc.zip",
+                "hash": {
+                    "url": "https://github.com/Mattbusel/uas-cot/releases/download/v$version/SHA256SUMS.txt",
+                    "regex": "$sha256\\s+$basename"
+                }
+            }
+        }
+    }
+}

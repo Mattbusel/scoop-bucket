@@ -1,0 +1,39 @@
+name: test
+# Installs manifests from this bucket with Scoop on a Windows runner and runs each
+# CLI. Runs when a manifest changes, and by hand with a list of manifests.
+on:
+  push:
+    branches: [main]
+    paths: ["bucket/**", ".github/workflows/test.yml"]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      apps:
+        description: "Manifests to install and run (space separated, without .json)"
+        default: "uas2cot sbom-attest us-restricted-parties tensorust"
+jobs:
+  scoop:
+    runs-on: windows-latest
+    env:
+      APPS: ${{ inputs.apps || 'uas2cot sbom-attest us-restricted-parties tensorust' }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Scoop
+        shell: pwsh
+        run: |
+          iex "& {$(irm get.scoop.sh)} -RunAsAdmin"
+          Join-Path (Resolve-Path ~).Path "scoop\shims" >> $env:GITHUB_PATH
+      - name: Install and run
+        shell: pwsh
+        run: |
+          scoop bucket add mattbusel "$env:GITHUB_WORKSPACE"
+          foreach ($app in $env:APPS.Split(' ', [StringSplitOptions]::RemoveEmptyEntries)) {
+            Write-Host "::group::$app"
+            scoop install "mattbusel/$app"
+            if ($LASTEXITCODE) { throw "scoop install $app failed" }
+            $exe = (Get-Content "bucket/$app.json" | ConvertFrom-Json).bin | Select-Object -First 1
+            $cmd = [IO.Path]::GetFileNameWithoutExtension($exe)
+            & $cmd --version
+            if ($LASTEXITCODE) { throw "$cmd --version failed" }
+            Write-Host "::endgroup::"
+          }
