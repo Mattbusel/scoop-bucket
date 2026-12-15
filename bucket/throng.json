@@ -1,12 +1,12 @@
 {
-    "version": "0.5.0",
+    "version": "0.5.3",
     "description": "Coding agents that only hand back changes your build and tests passed (terminal, desktop app, MCP server).",
     "homepage": "https://github.com/Mattbusel/throng",
     "license": "MIT",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/Mattbusel/throng/releases/download/v0.5.0/throng-x86_64-pc-windows-msvc.zip",
-            "hash": "e62e069ed5f9b064bda1e0d71114235fe293425eea18b44aa9e143853308be25",
+            "url": "https://github.com/Mattbusel/throng/releases/download/v0.5.3/throng-x86_64-pc-windows-msvc.zip",
+            "hash": "a7380f6e7c6fec6a468b08f089fd7379110ce7ce4e6e59fff33395e22f1e8576",
             "extract_dir": "throng-x86_64-pc-windows-msvc"
         },
         "arm64": {
