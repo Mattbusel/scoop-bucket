@@ -1,12 +1,12 @@
 {
-    "version": "0.8.3",
+    "version": "0.8.4",
     "description": "Load and coverage-check the US restricted-party lists most sanctions screens skip (DoD 1260H, Section 889, FCC Covered List, UFLPA, BIOSECURE).",
     "homepage": "https://github.com/Mattbusel/us-restricted-parties",
     "license": "MIT",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/Mattbusel/us-restricted-parties/releases/download/v0.8.3/us-restricted-parties-0.8.3-x86_64-pc-windows-msvc.zip",
-            "hash": "efc706b409c07cdb688f6913e617dfaf21a2f36b8483ffd9c9a6c5c63c41a71e"
+            "url": "https://github.com/Mattbusel/us-restricted-parties/releases/download/v0.8.4/us-restricted-parties-0.8.4-x86_64-pc-windows-msvc.zip",
+            "hash": "5678e9cfecf49a38d531ca1f47ae8d27611c10276ad64061fece27e557890341"
         }
     },
     "bin": "us-restricted-parties.exe",
