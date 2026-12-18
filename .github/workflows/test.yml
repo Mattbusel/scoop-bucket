@@ -23,6 +23,25 @@ jobs:
         run: |
           iex "& {$(irm get.scoop.sh)} -RunAsAdmin"
           Join-Path (Resolve-Path ~).Path "scoop\shims" >> $env:GITHUB_PATH
+      - name: Install release manifests and exercise the shims
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          foreach ($app in 'receiver-qa klv-regression chargeback retry-trace vj-loop confidence-diff'.Split(' ')) {
+            scoop install "$env:GITHUB_WORKSPACE\bucket\$app.json"
+            if ($LASTEXITCODE) { throw "Install failed for $app" }
+            Get-Command $app -ErrorAction Stop
+          }
+          if ((klv-regression --sample --sample) -notcontains 'packets,1,1') { throw 'Packet count' }
+          if (('acme openai gpt-4o 1000 200' | chargeback 1000 | Out-String) -notmatch '0\.004050000') { throw 'Discount' }
+          if ((@('429 75','503 50') | retry-trace 100) -notcontains '2,503,50,blocked,25') { throw 'Budget' }
+          vj-loop frames 320 12
+          if ((Get-ChildItem frames/*.ppm).Count -ne 12) { throw 'Frames' }
+          '{"case":"a","choices":[{"logprobs":{"content":[{"token":"ok","logprob":-0.05}]}}]}' | Set-Content sample.jsonl -Encoding utf8NoBOM
+          if ((confidence-diff sample.jsonl sample.jsonl 0.10) -notmatch '"regression":false') { throw 'Logprobs' }
+          receiver-qa invalid 2>$null
+          if ($LASTEXITCODE -ne 1) { throw 'Label check' }
+          exit 0
       - name: Install and run
         shell: pwsh
         run: |

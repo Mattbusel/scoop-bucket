@@ -1,0 +1,18 @@
+{
+    "version": "0.5.2",
+    "description": "Detect packet loss and metadata regressions in MISB ST 0601 streams",
+    "homepage": "https://github.com/Mattbusel/misb",
+    "license": "MIT OR Apache-2.0",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/Mattbusel/misb/releases/download/klv-regression-v0.5.2/klv-regression-windows-x64.exe",
+            "hash": "9d92f40f4a5e8868c6ef0e8d67a68b70cba52822e42344030d57ae297ede4d63"
+        }
+    },
+    "bin": [
+        [
+            "klv-regression-windows-x64.exe",
+            "klv-regression"
+        ]
+    ]
+}

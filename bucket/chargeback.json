@@ -1,0 +1,18 @@
+{
+    "version": "1.12.2",
+    "description": "Allocate token costs by customer, model and negotiated discount",
+    "homepage": "https://github.com/Mattbusel/llm-prices",
+    "license": "MIT",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/Mattbusel/llm-prices/releases/download/chargeback-v1.12.2/chargeback-windows-x64.exe",
+            "hash": "8b37b46fe0bbde89760e074941e5ad879a18dade54934c05925ca8425cb1be1e"
+        }
+    },
+    "bin": [
+        [
+            "chargeback-windows-x64.exe",
+            "chargeback"
+        ]
+    ]
+}

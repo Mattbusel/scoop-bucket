@@ -1,0 +1,18 @@
+{
+    "version": "0.4.1",
+    "description": "Render a seamless Lorenz orbit as a sequence of PPM frames",
+    "homepage": "https://github.com/Mattbusel/proof-engine",
+    "license": "MIT",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/Mattbusel/proof-engine/releases/download/vj-loop-v0.4.1/vj-loop-windows-x64.exe",
+            "hash": "f868c07458c96696eb5c4d66b2ea84ef8c65947b013a2c95782a44ae343e1b3e"
+        }
+    },
+    "bin": [
+        [
+            "vj-loop-windows-x64.exe",
+            "vj-loop"
+        ]
+    ]
+}

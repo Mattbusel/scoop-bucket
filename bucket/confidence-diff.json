@@ -1,0 +1,18 @@
+{
+    "version": "5.0.4",
+    "description": "Compare OpenAI logprobs across two sets of prompt responses",
+    "homepage": "https://github.com/Mattbusel/Every-Other-Token",
+    "license": "MIT",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/Mattbusel/Every-Other-Token/releases/download/confidence-diff-v5.0.4/confidence-diff-windows-x64.exe",
+            "hash": "3c4f79a82940dd3cfddb542fb75a3f5542fa295eb3f64cfd39d1b1321e499751"
+        }
+    },
+    "bin": [
+        [
+            "confidence-diff-windows-x64.exe",
+            "confidence-diff"
+        ]
+    ]
+}

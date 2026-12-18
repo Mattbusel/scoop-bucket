@@ -1,0 +1,18 @@
+{
+    "version": "0.5.1",
+    "description": "Check Remote ID receiver alerts against labeled PCAP files",
+    "homepage": "https://github.com/Mattbusel/remoteid",
+    "license": "MIT",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/Mattbusel/remoteid/releases/download/receiver-qa-v0.5.1/receiver-qa-windows-x64.exe",
+            "hash": "ea9b85349892bbe1253116b64a19e42dd2e222c4710baf7e8330ebb558730c9a"
+        }
+    },
+    "bin": [
+        [
+            "receiver-qa-windows-x64.exe",
+            "receiver-qa"
+        ]
+    ]
+}
