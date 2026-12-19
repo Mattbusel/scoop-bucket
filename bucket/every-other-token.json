@@ -1,13 +1,13 @@
 {
-    "version": "5.0.3",
+    "version": "5.0.4",
     "description": "Watch an LLM answer token by token and see how sure it was about each word (CLI, terminal UI and web UI).",
     "homepage": "https://github.com/Mattbusel/Every-Other-Token",
     "license": "MIT",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/Mattbusel/Every-Other-Token/releases/download/v5.0.3/every-other-token-v5.0.3-x86_64-pc-windows-msvc.zip",
-            "hash": "314d2705f0c27d865a74e8b9357bfdb6c716f8e18efc74bcf5c2e88b1c734d19",
-            "extract_dir": "every-other-token-v5.0.3-x86_64-pc-windows-msvc"
+            "url": "https://github.com/Mattbusel/Every-Other-Token/releases/download/v5.0.4/every-other-token-v5.0.4-x86_64-pc-windows-msvc.zip",
+            "hash": "11af31f96675320fce62b3a2926c33fddb1c976b7242ec57533dcf1c177ac482",
+            "extract_dir": "every-other-token-v5.0.4-x86_64-pc-windows-msvc"
         }
     },
     "bin": "every-other-token.exe",
